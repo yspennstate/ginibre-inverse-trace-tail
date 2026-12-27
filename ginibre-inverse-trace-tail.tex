@@ -1,0 +1,670 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable,array,graphicx,caption}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\captionsetup{hypcap=false,font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Cfield}{\mathbb C}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\law}{\overset{\mathrm d}{=}}
+\newcommand{\weak}{\xrightarrow{\mathrm d}}
+
+\title{Failure of inversion symmetry for the Ginibre resolvent trace at zero}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The statistic $-\operatorname{Tr}(A^{-1})$ of a standard complex Ginibre matrix $A$ converges
+to a circular Gaussian variance mixture with total variation error less
+than $2/n$ at size $n$. Its limiting probability of a
+disk of radius $r$ about zero is at least $(6/11+o(1))r^2$ as $r\downarrow0$,
+whereas the proposed inversion symmetry and the unit tail coefficient
+require $(1/2+o(1))r^2$. The tail is
+$r^{-2}-r^{-6}+O(r^{-8}\log r)$ as $r\to\infty$.
+Thus the inversion part of Conjecture 5.2 of Bousseyroux, Bouchaud
+and Potters fails at zero for the complex Ginibre matrix, while the
+unit tail coefficient holds there.
+\end{abstract}
+
+\section{Introduction}\label{s0}
+\leavevmode\phantomsection\label{d1}Let $A=A_n$ have $n$ rows and $n$ columns of independent standard
+complex Gaussian entries, each distributed as $g=(U+iW)/\sqrt2$
+for independent real standard normals $U,W$. In particular $|g|^2$
+is exponential of mean one. \leavevmode\phantomsection\label{d2}Write $G_n=A/\sqrt n$ and
+\[
+ Z_n=-n^{-1/2}\tr(G_n^{-1})=-\tr(A^{-1}),\qquad
+ H=A^*A,\qquad V_n=\frac1n\tr H^{-1}.
+\]
+\leavevmode\phantomsection\label{d3}Here $*$ denotes conjugate transpose, $\tr$ denotes trace, and
+$\E$ and $\Prob$ denote expectation and probability. \leavevmode\phantomsection\label{d4}We write
+$x_+=\max(x,0)$ and $\mathbf{1}_E$ for the indicator of an event $E$. All standard Gaussian arrays below have maximal rank almost surely by absolute
+continuity. \leavevmode\phantomsection\label{d5}For a rotationally invariant matrix $M$ of order $N$,
+Bousseyroux, Bouchaud and Potters \cite[Conjecture 5.2, (58)--(59)]{BBP}
+consider the bulk limit
+\[
+ Z=\lim_{N\to\infty}\sqrt N\,\frac{g_M^N(z)-g_M(z)}{\sqrt{\pi\rho_M(z)}},
+ \qquad g_M^N(z)=N^{-1}\tr(zI_N-M)^{-1},
+\]
+with $I_N$ the identity, $g_M$ the limiting Stieltjes transform and
+$\rho_M$ the limiting spectral density. They conjecture that
+“the distribution of $Z$ is independent of $M$ and $z$, and satisfies
+$\Prob(|Z|\ge r)\sim 1/r^2$, where $Z$ and $\sqrt2/Z$ follow the same distribution.”
+For $M=G_n$ and $z=0$ the circular law gives density $1/\pi$ and
+transform zero by symmetry. The fluctuation is exactly $Z_n$.
+
+The DataCite abstract of He \cite{He} describes counterexamples to
+universality involving a common random shift of a Ginibre matrix
+and a normal matrix. The corresponding Zenodo version record has
+been removed. Here we consider the Ginibre matrix itself at zero.
+The inversion assertion fails there, although the unit tail holds.
+\leavevmode\phantomsection\label{d7}We use $\law$ and $\weak$ for equality and convergence in distribution.
+
+\begin{theorem}\label{thm}
+\leavevmode\phantomsection\label{d8}There is a random variable $0<V<\infty$ almost surely such that
+$V_n\weak V$ and $Z_n\weak Z=\sqrt V g$, where $g$ is independent of $V$.
+The law of $Z$ is absolutely continuous and
+\begin{equation}\label{rate}
+ d_{\rm TV}(Z_n,Z)<2/n,
+\end{equation}
+\leavevmode\phantomsection\label{d9}where total variation $d_{\rm TV}$ is the supremum of the absolute difference in
+probabilities over all Borel events. Moreover
+\begin{align}
+ \Prob(|Z|^2<t)&=m_1t-\tfrac12 m_2t^2+O(t^3)
+          &&(t\downarrow0),\label{small}\\
+ \Prob(|Z|^2>t)&=t^{-1}-t^{-3}+O(t^{-4}\log t)
+          &&(t\to\infty),\label{large}
+\end{align}
+\leavevmode\phantomsection\label{d10}where $m_j=\E[V^{-j}]$, $m_1\ge6/11$ and $0<m_2\le2$.
+Consequently $Z$ and $c/Z$ have different laws for every
+$c\in\Cfield\setminus\{0\}$.
+\end{theorem}
+
+\leavevmode\phantomsection\label{d11}Here $\Cfield$ is the complex plane, $t$ is squared radius and
+$O$ denotes a bound up to a constant in the indicated limit.
+
+\leavevmode\phantomsection\label{d12}For $z\in\Cfield$, the characteristic polynomial $q_n(z)=\det(zI_n-A)$ has
+$q_n'(0)/q_n(0)=Z_n$, with $I_n$ the identity matrix.
+Krishnapur and Vir\'ag \cite[Theorem 1]{KV} give a random analytic
+limit after scalar normalization of the characteristic polynomial.
+Vianna \cite[Theorem 2.1]{V} obtains a determinant limit for an
+independent random perturbation. The derivative at zero of
+$\det(A-zD_0/\sqrt n)/\det A$ for an independent copy $D_0$ of $A$ is
+$-\tr(A^{-1}D_0)/\sqrt n$. Given $A$, this derivative has law
+$\sqrt{V_n}g$ for an independent $g$, since the squared moduli of its Gaussian coefficients
+sum to $V_n$. Theorem~\ref{thm} gives the same limiting law for the
+identity perturbation. The total variation estimate separates the
+error in a Haar linear form from the error in its mixing law.
+The small-disk and tail estimates follow by separating the least eigenvalue of $H$ from all the gaps above it.
+
+The mixing variable belongs to the theory of the singular Laguerre
+statistic studied by Dai, Forrester and Xu \cite{DFX} and Xu, Dai and
+Zhao \cite{XDZ}. The finite-size Laplace transform is a normalized
+Bessel $K$ determinant. Its limiting Painlev\'e equation largely
+forces the first tail coefficients within a logarithmic expansion,
+as we explain in Section~\ref{pain}. Our proof of the remainder uses
+only gap estimates. The connection to the inverse trace comes from
+a Haar rotation, followed by a comparison of Gaussian mixtures at
+successive sizes.
+
+\section{The variance}\label{s13}
+\leavevmode\phantomsection\label{d14}For an $h$ by $p$ standard complex Gaussian matrix $F$, $h\ge p$,
+the eigenvalues $u_i$ of $F^*F$ have density proportional to
+\begin{equation}\label{wish}
+ e^{-\sum_i u_i}\prod_i u_i^{h-p}\prod_{i<j}(u_i-u_j)^2,
+ \qquad u_i>0,
+\end{equation}
+by the complex Wishart density \cite[Eq.~(2)]{KSA}.
+\leavevmode\phantomsection\label{d15}Each diagonal entry of $(F^*F)^{-1}$ has the law of the reciprocal of a
+$\operatorname{Gamma}(h-p+1,1)$ variable, with the second parameter
+the rate. Indeed, the Schur complement gives the reciprocal squared
+norm of the corresponding column projected orthogonally off the other
+columns. Conditional on the other columns, this projection has $h-p+1$
+independent standard complex Gaussian coordinates in an orthonormal
+basis of the complement.
+
+\leavevmode\phantomsection\label{d16}Index the eigenvalues by $\lambda_i$. Write $0<\lambda_1<\cdots<\lambda_n$ for the eigenvalues of $H$ and set
+\[
+ X=n\lambda_1,\quad d_i=\lambda_{i+1}-\lambda_1,\quad
+ a_i=\frac1{nd_i}\quad(1\le i<n),\quad B=\sum_i a_i,\quad C=\sum_i a_i^2.
+\]
+The dependence of $X,d_i,a_i,B,C$ on $n$ is implicit. For $n=1$ the
+gap list is empty and $B=C=0$.
+
+\begin{lemma}\label{gap}
+The variable $X$ is unit exponential and independent of the gaps.
+For every $u>0$,
+\begin{equation}\label{bounds}
+ \E B=\frac{n-1}{2n},\qquad \E B^2\le\tfrac12,\qquad
+ \Prob(B>u)\le\frac{2}{3u^3}.
+\end{equation}
+The mixed terms satisfy
+\begin{equation}\label{pairs}
+ \E(B^2-C)=\frac{(n-1)(n-2)}{6n^2}.
+\end{equation}
+Moreover
+\begin{equation}\label{sand}
+ \frac1X+\frac{B}{1+XB}\ \le\ V_n
+  =\frac1X+\sum_{i=1}^{n-1}\frac{a_i}{1+Xa_i}
+  \ \le\ \frac1X+B .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $n=1$ we have $X=|A_{11}|^2$ and $V_1=1/X$, which gives all
+claims. Suppose $n\ge2$. In the ordered version of \eqref{wish} with $h=p=n$, the change
+to $X$ and the gaps has constant Jacobian $1/n$. The density factors as
+$e^{-x}$ on $x>0$ times a density proportional to
+\[
+ e^{-\sum_i d_i}\prod_i d_i^2\prod_{i<j}(d_i-d_j)^2
+ \quad (0<d_1<\cdots<d_{n-1}).
+\]
+Thus the gaps have the eigenvalue law in \eqref{wish}
+with $h=n+1$, $p=n-1$. The variable $B$ has the law of the average
+of the $n-1$ diagonal entries of this inverse Wishart matrix and one
+zero, with denominator $n$. \leavevmode\phantomsection\label{d18}Each nonzero summand has the law of
+$R=1/J$ where $J$ has density $s^2e^{-s}/2$ on $s>0$.
+Both $\E R$ and $\E R^2$ equal $1/2$. Linearity and convexity give
+the first two assertions of \eqref{bounds}. Since
+$\Prob(R>v)\le1/(6v^3)$ for $v>0$, convexity of the positive part gives
+\[
+ \Prob(B>u)\le\frac2u\E(B-u/2)_+
+ \le\frac2u\int_{u/2}^{\infty}\Prob(R>v)\,dv
+ \le\frac{2}{3u^3}.
+\]
+For \eqref{pairs}, take $n\ge3$, since $B^2-C=0$ at $n=1,2$.
+The quantity $n^2(B^2-C)/2$ has the law of the sum of the principal
+minors of order two of $(F^*F)^{-1}$ with $h=n+1$ and $p=n-1$.
+Indeed, the sum is the coefficient of $z^2$ in
+$\det(I_p+z(F^*F)^{-1})$. Each such minor is the reciprocal Gram
+determinant of two columns projected off the other $n-3$ by the
+Schur complement. The projected columns are conditionally independent
+standard complex Gaussian vectors in dimension four. The determinant
+is the product of the squared norm of the first and the squared norm
+of the second perpendicular to the first. These have independent
+$\operatorname{Gamma}(4,1)$ and $\operatorname{Gamma}(3,1)$ laws,
+since the second conditional law is fixed given the first vector.
+The mean reciprocal is $1/(3\cdot2)$. Summing over the
+$\binom{n-1}{2}$ pairs proves \eqref{pairs}.
+Finally $0\le a_i\le B$ gives \eqref{sand}.
+\end{proof}
+
+\begin{lemma}\label{limit}
+The sequence $V_n$ converges in law to a finite, strictly positive $V$.
+For each positive integer $j$,
+$\E[V_n^{-j}]\to m_j\le j!$.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{gap} gives tightness on $(0,\infty)$, since $1/X$ has a
+fixed law, $\E B\le1/2$, and $V_n^{-1}\le X$.
+Each principal corner of order $n-1$ in $H^{-1}$ has the inverse
+square Wishart law at size $n-1$ for $n\ge2$
+\cite[Proposition 2.3]{A}. Indeed, deleting one index gives the inverse
+Gram matrix of the remaining columns projected orthogonally off the
+deleted column, by the Schur complement formula. Conditional on that column, the
+projected array in an orthonormal basis is square standard Gaussian.
+Averaging the traces of all $n$ such corners, each divided by $n-1$,
+gives $V_n$. \leavevmode\phantomsection\label{d19}For $s>0$, Jensen's inequality therefore yields
+\[
+ \E e^{-sV_n}\le\E e^{-sV_{n-1}}.
+\]
+All subsequential limits have the same Laplace transform and hence the
+same law. Finally $\E[V_n^{-j}]\le\E X^j=j!$, and the bound for
+$j+1$ gives uniform integrability at order $j$.
+\end{proof}
+
+\section{Total variation convergence}\label{s20}
+
+Smooth tests with values in $[0,1]$ give the same total variation
+distance as indicators, by regularity of the sum of the two laws and smooth
+approximation between compact sets and open neighborhoods. \leavevmode\phantomsection\label{d21}For circular
+laws on $\Cfield$ the distance equals that between the squared moduli.
+Indeed, the squared modulus is a measurable function, and the original
+law is recovered by taking the square root and adjoining an independent
+uniform phase. Neither operation increases total variation.
+
+\subsection{A Haar linear form}
+Meckes \cite[Corollary 7]{M} gives weak convergence for normalized
+linear forms on the unitary group. For an error bound on the complex
+law, a rank-one rotation yields a differential identity for the
+squared modulus.
+
+\begin{lemma}\label{haar}
+\leavevmode\phantomsection\label{d22}Let $K$ be a fixed complex matrix of order $n$ with $\tr(KK^*)=n$ and $M$ a Haar
+unitary of order $n$. Then
+\[
+ d_{\rm TV}(\tr(KM),g)\le\sqrt2/n.
+\]
+\end{lemma}
+\begin{proof}
+It suffices to consider $n\ge2$. \leavevmode\phantomsection\label{d23}Put $D=KM$, $w=\tr D$,
+$R=|w|^2$ and $Q=\tr(D^2)$. \leavevmode\phantomsection\label{d24}For a uniform unit vector $v$ in
+$\Cfield^n$ independent of $M$, set $b=v^*Dv$. With $M$ fixed,
+\[
+ \E_v b=\frac wn,\qquad
+ \E_v b^2=\frac{w^2+Q}{n(n+1)},\qquad
+ \E_v |b|^2=\frac{R+n}{n(n+1)} .
+\]
+Indeed a standard complex Gaussian vector has independent direction
+$v$ and squared norm of mean $n$ and second moment $n(n+1)$.
+Its fourth coordinate moments pair conjugated and unconjugated indices
+in the two possible ways, by phase invariance, independence and
+$\E|g|^4=2$. Division by $n(n+1)$ gives the corresponding moments of $v$.
+
+\leavevmode\phantomsection\label{d25}Replace $M$ by $M(I_n+(e^{is}-1)vv^*)$ for real $s$. The trace becomes
+$w(s)=w+(e^{is}-1)b$, and $R(s)=|w(s)|^2$ has the same law as $R$.
+At zero, $R'=2\operatorname{Re}(i\bar w b)$ and
+$R''=2|b|^2-2\operatorname{Re}(\bar w b)$. Hence
+\[
+ \E_v R''=\frac{2(1-R)}{n+1},\qquad
+ \E_v (R')^2=\frac{2(nR-\operatorname{Re}(\bar w^2 Q))}{n(n+1)} .
+\]
+Twice differentiating the expectation of an antiderivative of a smooth
+function $f$ evaluated at $R(s)$ gives
+\begin{equation}\label{stein}
+ \E[R f'(R)+(1-R)f(R)]
+ =\frac1n\E[\operatorname{Re}(\bar w^2 Q)f'(R)] .
+\end{equation}
+Compactness bounds the derivatives for fixed $n,K$.
+
+\leavevmode\phantomsection\label{d26}For a smooth test $0\le h\le1$ on $[0,\infty)$, take
+$\eta=\int_0^\infty h(x)e^{-x}\,dx$ and
+\[
+ f(r)=\int_0^1 e^{r(1-u)}(h(ru)-\eta)\,du .
+\]
+This is smooth at zero. Differentiating $re^{-r}f(r)$ gives
+$r f'(r)+(1-r)f(r)=h(r)-\eta$. For $r>0$,
+\[
+ \eta+(1-r)f(r)=
+ \frac1r\int_0^r h(x)e^{-x}\,dx+
+ \frac{1+(r-1)e^r}{r}\int_r^\infty h(x)e^{-x}\,dx .
+\]
+The two weights are nonnegative since $1+(r-1)e^r$ increases from
+zero, and the expression is one for $h=1$. Thus $|r f'(r)|\le1$
+for all $r\ge0$. Since $|\bar w^2|=R$, \eqref{stein} gives
+$|\E h(R)-\eta|\le\E|Q|/n$, including on $R=0$ where the
+integrand on the right of \eqref{stein} vanishes.
+
+\leavevmode\phantomsection\label{d27}By singular value decomposition, Haar invariance and cyclicity of
+trace, take $K$ diagonal with singular values $c_i$. In
+$Q=\sum_i c_i^2 M_{ii}^2+2\sum_{i<j}c_i c_j M_{ij}M_{ji}$,
+the terms are pairwise orthogonal by row phases. The vector moments
+above give $\E|M_{ii}|^4=2/[n(n+1)]$ and
+$\E|M_{ij}M_{ii}|^2=1/[n(n+1)]$ for $i\ne j$.
+Multiplying the unit norm identity for column $i$ by $|M_{ij}|^2$
+and permuting the rows other than $i$ yields
+$\E|M_{ij}M_{ji}|^2=1/(n^2-1)$. Consequently
+\[
+ \E|Q|^2=\frac{2\sum_i c_i^4}{n(n+1)}
+ +\frac{2(n^2-\sum_i c_i^4)}{n^2-1}
+ =\frac{2(n^2-n^{-1}\sum_i c_i^4)}{n^2-1}\le2,
+\]
+since $\sum_i c_i^2=n$. Cauchy--Schwarz and circularity give the claim.
+\end{proof}
+
+For $M$ independent of $A$, the substitution $A\mapsto M^*A$
+preserves the law and leaves $H$ unchanged. Thus $Z_n$ has the law
+of $-\tr(A^{-1}M)$. Conditional on $A$, apply Lemma~\ref{haar}
+with $K=-A^{-1}/\sqrt{V_n}$, which satisfies $\tr(KK^*)=n$.
+Scaling back and averaging the conditional probabilities over $A$ give
+\begin{equation}\label{compare}
+ d_{\rm TV}(Z_n,\sqrt{V_n}g)\le\sqrt2/n
+\end{equation}
+with $g$ independent of $A$. This comparison requires no finite
+unconditional second moment.
+
+\subsection{Successive Gaussian mixtures}
+
+\leavevmode\phantomsection\label{d28}Let $Y=|g|^2$ be independent of the matrices. For a Borel test
+$0\le h\le1$ on $[0,\infty)$ put $k(a)=\E h(aY)$, $a>0$.
+Differentiating the density $a^{-1}e^{-x/a}$ twice gives
+\[
+ a^2 k''(a)=\E[h(aY)(Y^2-4Y+2)] .
+\]
+On compact positive intervals of $a$, each differentiated density
+is bounded by a constant times $(1+x^2)e^{-c x}$ for some $c>0$.
+The polynomial has mean zero and second moment four by
+$\E Y^j=j!$. Subtracting $1/2$ from $h$ and applying Cauchy--Schwarz
+gives $|k''(a)|\le a^{-2}$. Taylor's formula with integral remainder,
+compared with the second derivative of $-\log a$, gives
+\begin{equation}\label{scale}
+ |k(a)-k(1)-(a-1)k'(1)|\le a-1-\log a .
+\end{equation}
+
+\leavevmode\phantomsection\label{d29}Take a matrix $H$ of size $j+1$, $j\ge1$, and compress $H^{-1}$ to the
+orthogonal complement of an independent uniform unit vector $v$.
+By unitary invariance and the corner identity of Lemma~\ref{limit},
+the trace of the compression divided by $j$ has law $V_j$. Its ratio to
+$V_{j+1}$ is
+\[
+ a=\frac{j+1}{j}\sum_{i=1}^{j+1}p_i(1-|v_i|^2),
+\]
+where $p_i$ are the eigenvalues of $H^{-1}$ divided by their sum
+and $v_i$ are coordinates in the eigenbasis. Given $H$, one has
+$\E_v a=1$. Each $1-|v_i|^2$ has density $jx^{j-1}$ on $(0,1)$.
+Indeed $|v_i|^2$ has the law of one unit exponential divided by
+the sum of $j+1$ independent unit exponentials including that one.
+Conditioning on the other $j$ gives $\Prob(|v_i|^2>u)=(1-u)^j$
+for $0<u<1$. Jensen's inequality therefore gives
+\[
+ -\E_v\log a\le -\log(1+1/j)+\int_0^1(-\log x)jx^{j-1}\,dx
+ =1/j-\log(1+1/j).
+\]
+Apply \eqref{scale} conditionally on $H$ with
+$x\mapsto h(V_{j+1}x)$ as test and $Y$ independent of $H,v$.
+The linear term vanishes upon averaging over $v$. Averaging also over $H$
+bounds $d_{\rm TV}(V_jY,V_{j+1}Y)$ by the last expression.
+For $j\ge2$,
+\[
+ j(j+1)\big(1/j-\log(1+1/j)\big)
+ =\int_0^1\left(u+\frac{u(1-u)}{j+u}\right)du
+ \le\frac12+\frac1{6j}\le\frac7{12}.
+\]
+\leavevmode\phantomsection\label{d30}Summation from $j=n\ge2$ to $N-1$ gives a bound
+$(7/12)(1/n-1/N)$. Let $N\to\infty$ for each smooth bounded
+test by Lemma~\ref{limit} and independence, then take the supremum.
+By circularity,
+\[
+ d_{\rm TV}(\sqrt{V_n}g,\sqrt V g)\le 7/(12n)\quad(n\ge2).
+\]
+Combining this with \eqref{compare} proves \eqref{rate}, since
+$\sqrt2+7/12<2$ and the bound is trivial at $n=1$.
+As $0<V<\infty$ almost surely, conditioning on $V$ gives absolute
+continuity on $\Cfield$.
+
+\section{Small disks}\label{s31}
+Since $|Z|^2\law VY$ for a unit exponential $Y$ independent of $V$,
+\[
+ \Prob(|Z|^2<t)=\E(1-e^{-t/V}).
+\]
+Taylor's formula gives \eqref{small} with absolute remainder bounded
+by $t^3m_3/6$ by Lemma~\ref{limit}. \leavevmode\phantomsection\label{d32}To bound $m_1$, put
+$f(x)=x(8-x)/11$. For $v>0$ and real $w$, the square
+$(1-vw)^2$ gives $1/v\ge 2w-vw^2$. Using \eqref{sand} and independence,
+\begin{align*}
+ \E[V_n^{-1}]
+ &\ge 2\E f(X)-\E[f(X)^2/X]-(\E B)\E[f(X)^2]\\
+ &=\frac{12}{11}-\frac{38}{121}
+   -\frac{n-1}{2n}\frac{56}{121}
+ =\frac6{11}+\frac{28}{121n}.
+\end{align*}
+All terms are integrable since $f(0)=0$ and $\E X^j=j!$. The limit
+gives $m_1\ge 6/11$.
+
+\section{The tail}\label{s33}
+\leavevmode\phantomsection\label{d34}Put $b_j=(n\lambda_j)^{-1/2}$ and fix $1\le k<n$. The Gram matrix of the first $n-k$ columns of $A$
+has increasing eigenvalues $\mu_i$ satisfying
+$\mu_i\le\lambda_{i+k}$ by interlacing. The reciprocal gamma
+diagonal formula with $h=n$ and $p=n-k$ gives
+\begin{equation}\label{trunc}
+ \E\sum_{j>k} b_j^2\le\frac1n\E\sum_{i=1}^{n-k}\mu_i^{-1}
+ =\frac{n-k}{nk}\le\frac1k .
+\end{equation}
+We need a stronger probability bound for the contribution from all but
+the three smallest eigenvalues. \leavevmode\phantomsection\label{d35}Put $R_n=0$ for $n\le3$. For $n>3$,
+let $R_n$ be $1/n$ times the trace of the inverse Gram matrix of the
+first $n-3$ columns of $A$. As in \eqref{trunc},
+\begin{equation}\label{res}
+ V_n\le 3/X+R_n,\qquad \Prob(R_n>u)\le\frac{2}{9u^4}\quad(u>0).
+\end{equation}
+Indeed, each of the first $\min(3,n)$ summands of $V_n$ is at most $1/X$.
+The remaining sum is bounded by $R_n$. Each diagonal entry of the inverse
+Gram matrix is the reciprocal of a $\operatorname{Gamma}(4,1)$
+variable, so its survival at $v>0$ is at most $1/(24v^4)$. Averaging with three zeros and
+using the same convexity argument as in Lemma~\ref{gap} gives the
+bound $(2/u)\int_{u/2}^\infty (24v^4)^{-1}\,dv=2/(9u^4)$.
+
+\begin{lemma}\label{vtail}
+Uniformly for $n\ge1$ and $t\ge1$,
+\[
+ \Prob(V_n>t)=\frac1t-\frac1{2nt^2}
+     +\frac{2/n^2-1}{6t^3}
+     +O\!\left(\frac{1+\log t}{t^4}\right).
+\]
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{d36}Condition on the gaps. Write $u_i=a_i/t$, $q=B/t$, $p=C/t^2$.
+By \eqref{sand}, $V_n>t$ if and only if $tX<y$, where
+\[
+ \frac1y+\sum_i\frac{u_i}{1+yu_i}=1.
+\]
+The left side decreases strictly from infinity to zero on $y>0$,
+so there is exactly one root. On $q\le1/2$ we have
+$1\le y\le(1-q)^{-1}\le2$. In particular $y-1\le2q$.
+Multiplying the equation by $y$ gives
+\[
+ y=1+yq-\sum_i\frac{y^2u_i^2}{1+yu_i}
+   =1+yq-y^2p+\sum_i\frac{y^3u_i^3}{1+yu_i}.
+\]
+Since $p\le q^2$, the first identity writes $y-1-q$ as the difference
+of nonnegative terms bounded by $2q^2$ and $4q^2$, respectively.
+Thus $|y-1-q|\le4q^2$. Using $\sum_i u_i^3\le q^3$ in the second gives
+\[
+ |y-1-q-q^2+p|\le q|y-1-q|+(y^2-1)p+8q^3\le18q^3.
+\]
+Also $|y^2-1-2q|\le12q^2$ and $y^3-1\le14q$. By independence of $X$
+the conditional probability on $B\le t/2$ therefore equals
+\begin{equation}\label{conditional}
+ 1-e^{-y/t}=\frac1t+\frac{B-1/2}{t^2}
+       +\frac{B^2-C-B+1/6}{t^3}
+       +O\!\left(\frac{1+B^3}{t^4}\right).
+\end{equation}
+
+Integration of the tail in \eqref{bounds} gives
+$\E[B^3\mathbf{1}_{\{B\le t/2\}}]\le1+2\log t$ by splitting the
+integral of $3v^2\Prob(B>v)$ at one when $t/2>1$.
+For $j=0,1,2$ it also gives
+$\E[B^j\mathbf{1}_{\{B>s\}}]=O(s^{j-3})$ for all $s>0$,
+by adding $s^j\Prob(B>s)$ to the integral of
+$jv^{j-1}\Prob(B>v)$ over $v>s$. Since $C\le B^2$,
+extending the three main terms in \eqref{conditional} to the full
+gap law costs $O(t^{-4})$.
+For the actual probability on the excluded event, \eqref{res} and
+independence of $X$ from $B$ give
+\[
+ \Prob(V_n>t,\ B>t/2)
+ \le \Prob(X<6/t)\Prob(B>t/2)+\Prob(R_n>t/2)=O(t^{-4}).
+\]
+No independence of $R_n$ is needed. Now \eqref{bounds} and
+\eqref{pairs} give $\E B-1/2=-1/(2n)$ and
+$\E(B^2-C-B+1/6)=(2/n^2-1)/6$, proving the lemma.
+\end{proof}
+
+\leavevmode\phantomsection\label{d37}By weak convergence and Lemma~\ref{vtail}, for an absolute constant
+$K$ and $u\ge1$,
+\[
+ \left|\Prob(V>u)-\frac1u+\frac1{6u^3}\right|
+ \le K\frac{1+(\log u)_+}{u^4}
+\]
+at all continuity points and then everywhere by right continuity.
+Increasing $K$ gives the same estimate for $0<u<1$ since probabilities
+are at most one. Substitution of $u=t/Y$ and averaging give
+\eqref{large}, since $\E Y=1$, $\E Y^3=6$, and
+$(\log(t/Y))_+\le \log t+|\log Y|$ for $t\ge1$, with
+$\E[Y^4(1+|\log Y|)]<\infty$ by the exponential density.
+
+If $Z\law c/Z$ for $c\ne0$, then
+\[
+ \Prob(|Z|^2>t)=\Prob(|Z|^2<|c|^2/t)
+ =\frac{|c|^2m_1}{t}-\frac{|c|^4m_2}{2t^2}+O(t^{-3}).
+\]
+For $c=\sqrt2$ the leading coefficient exceeds one.
+For any $c\ne0$ the second coefficient is strictly negative, contrary
+to \eqref{large}. This proves Theorem~\ref{thm}.
+
+\section{The Laplace transform}\label{s38}\label{pain}
+\leavevmode\phantomsection\label{d39}For $s>0$ write $L_n(s)=\E e^{-sV_n}$ and $L(s)=\E e^{-sV}$.
+With $x=s/n$, expansion of the two Vandermonde determinants in
+\eqref{wish} gives $L_n(s)=D_n(x)/D_n(0)$, where
+\[
+ D_n(x)=\det\left[\int_0^\infty u^{i+j}e^{-u-x/u}\,du\right]_{i,j=0}^{n-1}.
+\]
+Indeed each permutation in one determinant gives the same integral
+after relabelling, so the factor $n!$ cancels. \leavevmode\phantomsection\label{d40}Writing $K_\nu$ for the modified Bessel function of the second kind, for $x>0$ the entry is
+$2x^{(i+j+1)/2}K_{i+j+1}(2\sqrt x)$ by the modified Bessel integral
+\cite[Lemma 1]{DFX}.
+
+\leavevmode\phantomsection\label{d41}The Laguerre power parameter here is $\alpha=0$. The asymptotic
+theorem of Xu, Dai and Zhao \cite[Theorem 1]{XDZ} assumes $\alpha>0$.
+Instead put $\sigma_n=s(\log L_n)'$ and $\sigma=s(\log L)'$.
+The finite-size equation \cite[Theorem 1, (1.16)]{DFX} at $x=s/n$,
+after division by $n^2$, gives
+\[
+ (s\sigma_n'')^2=1-4(s\sigma_n'-\sigma_n)
+                 \big((\sigma_n')^2-\sigma_n'/n\big).
+\]
+Indeed the terms $(1-2n\sigma_n')^2$ and
+$4n\sigma_n'(n\sigma_n'-1)$ differ by one. The finite identity
+extends to $\alpha=0$ by continuity from positive powers, since
+at fixed $x>0$ the exponential at each end dominates all powers
+needed for differentiation and normalization at zero is continuous.
+For each $s>0$ the functions $v^j e^{-sv}$ are bounded and continuous
+on the positive axis. Thus Lemma~\ref{limit} gives convergence of
+the transforms and their first three derivatives. Positivity now gives
+\[
+ (s\sigma'')^2=1-4(s\sigma'-\sigma)(\sigma')^2,
+\]
+in agreement with \cite[(3.6)--(3.7)]{DFX}.
+
+For clarity, the following coefficient comparison is formal.
+\leavevmode\phantomsection\label{d42}Set $\ell=\log s+d$ for a constant $d$. If
+$L=1+s\ell+s^2 P(\ell)+s^3 R(\ell)+\cdots$ with polynomial
+coefficients, the coefficient of $s$ in the left side minus the
+right side is
+\[
+ 2(\partial+2)^2(\partial+1)P+6,\qquad \partial=d/d\ell,
+\]
+by expanding $\sigma=s(\ell+1)+s^2((\partial+2)P-\ell(\ell+1))+\cdots$.
+Thus $P=-3/4$. The cubic coefficient of $\sigma$ is
+$(\partial+3)R-2\ell P+(\ell^2-P)(\ell+1)$. Substitution makes the
+coefficient of $s^2$ in the equation
+$2(\partial+3)^2(\partial+2)R+3\ell-9/2$.
+These differential operators preserve polynomial degree. Hence the
+coefficient of $s^3\log s$ in $L$ is $-1/12$, and that of $s^2\log s$
+is zero. This is consistent with the tail $u^{-1}-u^{-3}/6$
+proved above. Indeed
+$1-L(s)=s\int_0^\infty e^{-su}\Prob(V>u)\,du$ by integration in
+the opposite order. On $[1,\infty)$ the transform of $u^{-1}$ is
+$-\log s$ plus a function analytic at zero, by differentiation.
+Two integrations by parts give the logarithmic term
+$-(s^2/2)\log s$ for $u^{-3}$. The tail remainder has a finite
+second absolute moment as a function of $u$, so contributes only
+ordinary powers through order three in $L$.
+
+\section{Open problems}
+What is the limiting trace law at a fixed nonzero point in the open
+unit disk for the complex Ginibre ensemble? At zero, is the order
+$n^{-1}$ of the total variation bound sharp? Can the small-disk
+coefficient $m_1$ be evaluated in closed form?
+
+\section*{Code and data availability}
+\par\begingroup\raggedright The repository for this article is \url{https://github.com/yspennstate/ginibre-inverse-trace-tail}. No data set is used. The method of Math Brain is described, with worked examples, at \url{https://github.com/yspennstate/math-brain-public}~\cite{MathBrainRepo}.\par\endgroup
+
+\section*{Acknowledgments and funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Competing interests}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\clearpage
+\section*{\Large Declaration of generative AI and AI-assisted technologies}
+OpenAI Codex contributed the mathematical arguments, the first draft and the final text. Claude (Anthropic) re-derived the proofs in a separate session and checked the references. The proofs have no formal certification.
+
+The author set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{A} T. Assiotis,
+\emph{Ergodic decomposition for inverse Wishart measures on infinite
+positive-definite matrices}, \arx{1901.03117}, Proposition 2.3.
+\bibitem{BBP} P. Bousseyroux, J.-P. Bouchaud and M. Potters,
+\emph{Distribution of the diagonal entries of the resolvent of a complex
+Ginibre matrix}, \arx{2411.19266}, Conjecture 5.2, (58)--(59).
+\bibitem{DFX} D. Dai, P. J. Forrester and S.-X. Xu.
+Applications in random matrix theory of a PIII$'$ $\tau$-function sequence
+from Okamoto's Hamiltonian formulation. \arx{1909.07634}.
+\bibitem{He} Z. He. Two limits of bulk-resolvent universality under unitary conjugation.
+\href{https://api.datacite.org/dois/10.5281/zenodo.25068606}{DataCite abstract},
+10 December 2026. \doi{10.5281/zenodo.25068606}.
+\href{https://zenodo.org/records/25068607}{Version 25068607 removed}.
+\bibitem{KV} M. Krishnapur and B. Vir\'ag,
+\emph{The Ginibre ensemble and Gaussian analytic functions},
+\arx{1112.2457}, Theorem 1.
+\bibitem{KSA} S. Kumar, B. Sambasivam and S. Anand,
+\emph{Smallest eigenvalue density for regular or fixed-trace complex
+Wishart-Laguerre ensemble and entanglement in coupled kicked tops},
+\arx{1701.07402}, Eq.~(2).
+\bibitem{M} E. Meckes,
+\emph{Linear functions on the classical matrix groups},
+\arx{math/0509441}, Corollary 7.
+\bibitem{V} G. Vianna,
+\emph{Hard-edge determinant fields and second-moment universality for
+random matrix ratios}, \arx{2608.27641}, Theorem 2.1.
+\bibitem{XDZ} S.-X. Xu, D. Dai and Y.-Q. Zhao.
+Painlev\'e III asymptotics of Hankel determinants for a singularly perturbed Laguerre weight.
+\arx{1407.7334}.
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\phantomsection\label{sec:notation}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.17}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.245\linewidth}>{\raggedright\arraybackslash}p{.505\linewidth}cc@{}}
+\toprule
+Symbol or convention & Meaning & Section & Definition\\
+\midrule
+\endhead
+$A,A_n,n,g,U,W$ & Standard complex Ginibre matrix, size, complex standard normal and real standard normals. & \hyperref[s0]{\S\ref*{s0}} & \mbox{\hyperref[d1]{p.~\pageref*{d1}}}\\[5pt]
+$G_n,Z_n,H,V_n$ & Scaled matrix, negative inverse trace of $A$, Gram matrix and mean inverse eigenvalue. & \hyperref[s0]{\S\ref*{s0}} & \mbox{\hyperref[d2]{p.~\pageref*{d2}}}\\[5pt]
+$*,\tr,\E,\Prob$ & Conjugate transpose, trace, expectation and probability. & \hyperref[s0]{\S\ref*{s0}} & \mbox{\hyperref[d3]{p.~\pageref*{d3}}}\\[5pt]
+$x_+,\mathbf1_E$ & Positive part and indicator. & \hyperref[s0]{\S\ref*{s0}} & \mbox{\hyperref[d4]{p.~\pageref*{d4}}}\\[5pt]
+$M,N,z,I_N$ & Matrix, size, bulk point and identity in the conjecture. & \hyperref[s0]{\S\ref*{s0}} & \mbox{\hyperref[d5]{p.~\pageref*{d5}}}\\[5pt]
+$g_M^N,g_M,\rho_M,Z,r$ & Normalized resolvent trace, its limit, spectral density, fluctuation limit and radius. & \hyperref[s0]{\S\ref*{s0}} & \mbox{\hyperref[d5]{p.~\pageref*{d5}}}\\[5pt]
+$\law,\weak$ & Equality and convergence in distribution. & \hyperref[s0]{\S\ref*{s0}} & \mbox{\hyperref[d7]{p.~\pageref*{d7}}}\\[5pt]
+$V,Z$ & Limiting mixing variance and Gaussian mixture. & \hyperref[s0]{\S\ref*{s0}} & \mbox{\hyperref[d8]{p.~\pageref*{d8}}}\\[5pt]
+$d_{\rm TV}$ & Total variation with supremum over events. & \hyperref[s0]{\S\ref*{s0}} & \mbox{\hyperref[d9]{p.~\pageref*{d9}}}\\[5pt]
+$m_j,j,c$ & Inverse moments, order and inversion constant. & \hyperref[s0]{\S\ref*{s0}} & \mbox{\hyperref[d10]{p.~\pageref*{d10}}}\\[5pt]
+$\Cfield,t,O$ & Complex plane, squared radius and order bound. & \hyperref[s0]{\S\ref*{s0}} & \mbox{\hyperref[d11]{p.~\pageref*{d11}}}\\[5pt]
+$q_n,I_n,D_0$ & Characteristic polynomial, identity and independent copy of $A$. & \hyperref[s0]{\S\ref*{s0}} & \mbox{\hyperref[d12]{p.~\pageref*{d12}}}\\[5pt]
+$F,h,p,u_i$ & Gaussian array, dimensions and Gram eigenvalues. & \hyperref[s13]{\S\ref*{s13}} & \mbox{\hyperref[d14]{p.~\pageref*{d14}}}\\[5pt]
+$\operatorname{Gamma}$ & Shape and rate convention. & \hyperref[s13]{\S\ref*{s13}} & \mbox{\hyperref[d15]{p.~\pageref*{d15}}}\\[5pt]
+$\lambda_i,X,d_i$ & Ordered Gram spectrum, scaled minimum and gaps above the minimum. & \hyperref[s13]{\S\ref*{s13}} & \mbox{\hyperref[d16]{p.~\pageref*{d16}}}\\[5pt]
+$a_i,B,C$ & Scaled reciprocal gaps, sum and sum of squares. Empty sums are zero. & \hyperref[s13]{\S\ref*{s13}} & \mbox{\hyperref[d16]{p.~\pageref*{d16}}}\\[5pt]
+$J,R$ & Shape-three unit-rate gamma and reciprocal. & \hyperref[s13]{\S\ref*{s13}} & \mbox{\hyperref[d18]{p.~\pageref*{d18}}}\\[5pt]
+$s$ & Laplace parameter. & \hyperref[s13]{\S\ref*{s13}} & \mbox{\hyperref[d19]{p.~\pageref*{d19}}}\\[5pt]
+Circular law of a variable & Distribution invariant under multiplication by unit complex numbers. & \hyperref[s20]{\S\ref*{s20}} & \mbox{\hyperref[d21]{p.~\pageref*{d21}}}\\[5pt]
+$K,M$ & Normalized coefficient matrix and Haar unitary. & \hyperref[s20]{\S\ref*{s20}} & \mbox{\hyperref[d22]{p.~\pageref*{d22}}}\\[5pt]
+$D,w,R,Q$ & Product, trace, squared trace modulus and trace of the square. & \hyperref[s20]{\S\ref*{s20}} & \mbox{\hyperref[d23]{p.~\pageref*{d23}}}\\[5pt]
+$v,b,\E_v$ & Uniform unit vector, quadratic form and expectation over the vector. & \hyperref[s20]{\S\ref*{s20}} & \mbox{\hyperref[d24]{p.~\pageref*{d24}}}\\[5pt]
+$s,w(s),R(s)$ & Rotation angle, rotated trace and squared modulus. & \hyperref[s20]{\S\ref*{s20}} & \mbox{\hyperref[d25]{p.~\pageref*{d25}}}\\[5pt]
+$h,\eta,f$ & Test, exponential mean and Stein solution. & \hyperref[s20]{\S\ref*{s20}} & \mbox{\hyperref[d26]{p.~\pageref*{d26}}}\\[5pt]
+$c_i$ & Singular values of the coefficient matrix. & \hyperref[s20]{\S\ref*{s20}} & \mbox{\hyperref[d27]{p.~\pageref*{d27}}}\\[5pt]
+$Y,h,k(a),a$ & Unit exponential, Borel test, average after scaling and scale. & \hyperref[s20]{\S\ref*{s20}} & \mbox{\hyperref[d28]{p.~\pageref*{d28}}}\\[5pt]
+$j,v_i,p_i$ & Compression dimension, vector coordinates and eigenvalue proportions. & \hyperref[s20]{\S\ref*{s20}} & \mbox{\hyperref[d29]{p.~\pageref*{d29}}}\\[5pt]
+$N$ & Upper size in the telescoping sum. & \hyperref[s20]{\S\ref*{s20}} & \mbox{\hyperref[d30]{p.~\pageref*{d30}}}\\[5pt]
+$f,X,v,w$ & Trial polynomial, scaled minimum, positive argument and real trial value. & \hyperref[s31]{\S\ref*{s31}} & \mbox{\hyperref[d32]{p.~\pageref*{d32}}}\\[5pt]
+$b_j,k,\mu_i$ & Reciprocal scaled singular values, number deleted and compressed eigenvalues. & \hyperref[s33]{\S\ref*{s33}} & \mbox{\hyperref[d34]{p.~\pageref*{d34}}}\\[5pt]
+$R_n$ & Inverse Gram trace after deleting three columns, divided by $n$, zero for $n\le3$. & \hyperref[s33]{\S\ref*{s33}} & \mbox{\hyperref[d35]{p.~\pageref*{d35}}}\\[5pt]
+$u_i,q,p,y$ & Scaled gap weights, sum, sum of squares and threshold for $tX$. & \hyperref[s33]{\S\ref*{s33}} & \mbox{\hyperref[d36]{p.~\pageref*{d36}}}\\[5pt]
+$K,u$ & Absolute bound constant and tail argument. & \hyperref[s33]{\S\ref*{s33}} & \mbox{\hyperref[d37]{p.~\pageref*{d37}}}\\[5pt]
+$L_n,L,s,x,D_n$ & Finite and limiting transforms, argument, scaled argument and Hankel determinant. & \hyperref[s38]{\S\ref*{s38}} & \mbox{\hyperref[d39]{p.~\pageref*{d39}}}\\[5pt]
+$K_\nu$ & Modified Bessel function of the second kind. & \hyperref[s38]{\S\ref*{s38}} & \mbox{\hyperref[d40]{p.~\pageref*{d40}}}\\[5pt]
+$\alpha,\sigma_n,\sigma$ & Laguerre weight power and scaled logarithmic derivatives. & \hyperref[s38]{\S\ref*{s38}} & \mbox{\hyperref[d41]{p.~\pageref*{d41}}}\\[5pt]
+$\ell,d,P,R,\partial$ & Shifted logarithm, shift, polynomial coefficients and differentiation in the shifted logarithm. & \hyperref[s38]{\S\ref*{s38}} & \mbox{\hyperref[d42]{p.~\pageref*{d42}}}\\[5pt]
+\bottomrule
+\end{longtable}
+\end{document}
